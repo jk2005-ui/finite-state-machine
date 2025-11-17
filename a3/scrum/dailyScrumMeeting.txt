@@ -1,13 +1,13 @@
 # Fill in, commit and push each day.
-# Group Member: FILL THIS IN
+# Group Member: kaurjap9 1010475451
 
 Nov 17, 2024
-	Yesterday :
-	Today     :
-	Obstacles :
+	Yesterday : n/a.
+	Today     : Look over assignment and understand the code.
+	Obstacles : Understanding each given class and the next steps.
 
 Nov 18, 2024
-	Yesterday :
+	Yesterday : Look over assignment and understand the code.
 	Today     :
 	Obstacles :
 
