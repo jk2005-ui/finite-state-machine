@@ -53,4 +53,26 @@ public class RectangleCommand extends PaintCommand {
 			g.strokeRect(topLeft.x, topLeft.y, dimensions.x, dimensions.y);
 		}
 	}
+
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("Rectangle\n");
+
+		// color + filled
+		sb.append(super.toString());
+
+		Point p1 = this.getP1();
+		Point p2 = this.getP2();
+
+		sb.append("\tp1:(")
+				.append(p1.x).append(",")
+				.append(p1.y).append(")\n");
+		sb.append("\tp2:(")
+				.append(p2.x).append(",")
+				.append(p2.y).append(")\n");
+
+		sb.append("EndRectangle\n");
+		return sb.toString();
+	}
 }

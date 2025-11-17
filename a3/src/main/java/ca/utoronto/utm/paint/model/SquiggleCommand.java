@@ -24,4 +24,24 @@ public class SquiggleCommand extends PaintCommand {
 		}
 		
 	}
+
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("Squiggle\n");
+
+		// color + filled
+		sb.append(super.toString());
+
+		sb.append("\tpoints\n");
+		for (Point p : this.getPoints()) {
+			sb.append("\t\tpoint:(")
+					.append(p.x).append(",")
+					.append(p.y).append(")\n");
+		}
+		sb.append("\tend points\n");
+		sb.append("EndSquiggle\n");
+
+		return sb.toString();
+	}
 }

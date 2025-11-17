@@ -33,4 +33,24 @@ public class CircleCommand extends PaintCommand {
 			g.strokeOval(x-radius, y-radius, 2*radius, 2*radius);
 		}
 	}
+
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("Circle\n");
+
+		// color + filled from PaintCommand
+		sb.append(super.toString());
+
+		// centre + radius
+		Point c = this.getCentre();
+		sb.append("\tcenter:(")
+				.append(c.x).append(",")
+				.append(c.y).append(")\n");
+		sb.append("\tradius:")
+				.append(this.getRadius()).append("\n");
+
+		sb.append("EndCircle\n");
+		return sb.toString();
+	}
 }

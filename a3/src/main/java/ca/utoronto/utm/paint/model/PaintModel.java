@@ -32,14 +32,16 @@ public class PaintModel extends Observable implements Observer {
 		this.notifyObservers();
 	}
 
-    /**
-     * @return the PaintFileFormat String for this model
-     */
-    public String getPaintFileString(){
-        //TODO FIX THIS!!
-        String s = "";
-        s+="Paint Save File Version 1.0\n";
-        s+="End Paint Save File";
-        return s;
-    }
+	/**
+	 * @return the PaintFileFormat String for this model
+	 */
+	public String getPaintFileString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("Paint Save File Version 1.0\n");
+		for (PaintCommand command : this.commands) {
+			sb.append(command.toString());
+		}
+		sb.append("End Paint Save File\n");
+		return sb.toString();
+	}
 }
