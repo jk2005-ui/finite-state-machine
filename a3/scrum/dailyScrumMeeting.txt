@@ -8,11 +8,12 @@ Nov 17, 2024
 
 Nov 18, 2024
 	Yesterday : Look over assignment and understand the code.
-	Today     :
-	Obstacles :
+	Today     : finished US3.1 with a minor issue where line segment doesn't
+	            show between P0 and P1 in polyline
+	Obstacles : line segment doesn't show between P0 and P1 in polyline
 
 Nov 19, 2024
-	Yesterday :
+	Yesterday : finished US3.1 with a minor issue
 	Today     :
 	Obstacles :
 
