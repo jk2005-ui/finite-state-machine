@@ -15,9 +15,9 @@ ISSUE    :
 - demonstrates that they can run Paint on their dev platform
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY 3.1 : kaurjap9 : STATUS : InProgress
+TYPE     : USER STORY 3.1 : kaurjap9 : STATUS : Complete
 NAME     : Polyline
-OWNER    :
+OWNER    : kaurjap9
 PRIORITY : 1
 ESTIMATE : 2 hours    ACTUAL : 2 hours
 AS A     : user
