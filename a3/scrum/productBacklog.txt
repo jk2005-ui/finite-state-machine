@@ -6,7 +6,7 @@ TYPE     : BUG 3.0 : kaurjap9 : STATUS : Complete
 NAME     : Configure and use system
 OWNER    : kaurjap9
 PRIORITY : 1
-ESTIMATE : 1 hour    ACTUAL :  1 hour
+ESTIMATE : 1 hour    ACTUAL : 1 hour
 ISSUE    : 
 - demonstrates that they can run Paint on their dev platform
 --------------------------------------------------------------------------
@@ -28,11 +28,11 @@ IMPL DTL : Implementation details for polyline
 See squiggle for example. There is no mouse drag for polyline.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY 3.2 : UTORID : STATUS : NotStarted (NotStarted,InProgress, Incomplete,Complete)
+TYPE     : USER STORY 3.2 : kaurjap9 : STATUS : InProgress
 NAME     : Save
-OWNER    :
+OWNER    : kaurjap9
 PRIORITY : 1
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :  
+ESTIMATE : 1 hour    ACTUAL : 1 hour
 AS A     : user
 ISSUE    : a user interface that allows me to specify where to save the
 Paint, then saves all Paint commands to a file.
@@ -97,6 +97,5 @@ IMPL DTL :
 Now that USER STORY 3.2 and 3.4 are in place...
 
 Apply the Visitor Design Pattern to the save function. After this, the model 
-will not implement the save function, so you should remove PaintModel.getPaintFileString()
-.
+will not implement the save function, so you should remove PaintModel.getPaintFileString().
 --------------------------------------------------------------------------
