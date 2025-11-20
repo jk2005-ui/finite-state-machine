@@ -28,7 +28,7 @@ IMPL DTL : Implementation details for polyline
 See squiggle for example. There is no mouse drag for polyline.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY 3.2 : kaurjap9 : STATUS : InProgress
+TYPE     : USER STORY 3.2 : kaurjap9 : STATUS : Complete
 NAME     : Save
 OWNER    : kaurjap9
 PRIORITY : 1

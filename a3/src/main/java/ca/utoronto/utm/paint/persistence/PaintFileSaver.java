@@ -15,19 +15,19 @@ public class PaintFileSaver {
      */
     public static boolean save(PaintModel model, File file) {
         boolean retVal = true;
-        // TODO: Complete this
-        /**
+        PrintWriter pw = null;
         try {
-
-
+            pw = new PrintWriter(file);
             String s = model.getPaintFileString();
-            // then write it to the file
-
+            pw.print(s);
         } catch (FileNotFoundException e) {
             retVal = false;
             e.printStackTrace();
+        } finally {
+            if (pw != null) {
+                pw.close();
+            }
         }
-         **/
         return retVal;
     }
 }

@@ -33,7 +33,7 @@ public class PaintModel extends Observable implements Observer {
 	}
 
 	/**
-	 * @return the PaintFileFormat String for this model
+	 * @return the PaintFileFormat String for this model to save the file
 	 */
 	public String getPaintFileString() {
 		StringBuilder sb = new StringBuilder();
