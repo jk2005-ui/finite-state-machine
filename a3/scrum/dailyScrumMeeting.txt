@@ -14,11 +14,11 @@ Nov 18, 2024
 
 Nov 19, 2024
 	Yesterday : finished US3.1 with a minor issue
-	Today     :
-	Obstacles :
+	Today     : fixed minor issue in US3.1 and started US3.2
+	Obstacles : n/a
 
 Nov 20, 2024
-	Yesterday :
+	Yesterday : fixed minor issue in US3.1 and started US3.2
 	Today     :
 	Obstacles :
 
