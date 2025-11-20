@@ -8,19 +8,20 @@ Nov 17, 2024
 
 Nov 18, 2024
 	Yesterday : Look over assignment and understand the code.
-	Today     : finished US3.1 with a minor issue where line segment doesn't
+	Today     : Finished US3.1 with a minor issue where line segment doesn't
 	            show between P0 and P1 in polyline.
-	Obstacles : line segment doesn't show between P0 and P1 in polyline.
+	Obstacles : Line segment doesn't show between P0 and P1 in polyline.
 
 Nov 19, 2024
-	Yesterday : finished US3.1 with a minor issue.
-	Today     : fixed minor issue in US3.1 and finished US3.2.
+	Yesterday : Finished US3.1 with a minor issue.
+	Today     : Fixed minor issue in US3.1 and finished US3.2.
 	Obstacles : n/a.
 
 Nov 20, 2024
-	Yesterday : fixed minor issue in US3.1 and finished US3.2.
-	Today     :
-	Obstacles :
+	Yesterday : Fixed minor issue in US3.1 and finished US3.2.
+	Today     : Started US3.3.
+	Obstacles : Understanding how to parse files using regex and
+	            how finite state machines work.
 
 Nov 21, 2024
 	Yesterday :
