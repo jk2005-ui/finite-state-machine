@@ -24,12 +24,12 @@ Nov 20, 2024
 	            how finite state machines work.
 
 Nov 21, 2024
-	Yesterday :
-	Today     :
-	Obstacles :
+	Yesterday : Started US3.3.
+	Today     : Continued working on US3.3 and understanding the patterns.
+	Obstacles : n/a.
 
 Nov 22, 2024
-	Yesterday :
+	Yesterday : Continued working on US3.3 and understanding the patterns.
 	Today     :
 	Obstacles :
 	
