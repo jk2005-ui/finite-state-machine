@@ -30,13 +30,13 @@ Nov 21, 2024
 
 Nov 22, 2024
 	Yesterday : Continued working on US3.3 and understanding the patterns.
-	Today     :
-	Obstacles :
+	Today     : n/a.
+	Obstacles : n/a.
 	
 Nov 23, 2024
-	Yesterday :
-	Today     :
-	Obstacles :
+	Yesterday : n/a.
+	Today     : Finish US3.3.
+	Obstacles : Passing all testcases.
 
 Nov 24, 2024
 	Yesterday :
