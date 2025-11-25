@@ -16,8 +16,8 @@ import java.util.regex.Pattern;
  * If there is an error in the parse, the instance stores information
  * about the error. For more on the format of Version 1.0 of the paint 
  * save file format, see the associated documentation.
- * 
- * @author 
+ *
+ * @author
  *
  */
 public class PaintFileParser {
@@ -26,7 +26,7 @@ public class PaintFileParser {
 	private PaintModel paintModel;
 	private boolean isParsed=false; // whether the parse succeeded
 	/**
-	 * Below are Patterns used in parsing 
+	 * Below are Patterns used in parsing
 	 */
 	private Pattern pFileStart=Pattern.compile("^PaintSaveFileVersion1.0$");
 	private Pattern pFileEnd=Pattern.compile("^EndPaintSaveFile$");
@@ -35,15 +35,15 @@ public class PaintFileParser {
 	private Pattern pCircleEnd=Pattern.compile("^EndCircle$");
 
 	private Pattern pRectangleStart=Pattern.compile("^Rectangle$");
-	private Pattern pRectangleEnd=Pattern.compile("^Rectangle$");
+	private Pattern pRectangleEnd=Pattern.compile("^EndRectangle$");
 
 	private Pattern pSquiggleStart=Pattern.compile("^Squiggle$");
-	private Pattern pSquiggleEnd=Pattern.compile("^Squiggle$");
+	private Pattern pSquiggleEnd=Pattern.compile("^EndSquiggle$");
 
 	private Pattern pPolylineStart=Pattern.compile("^Polyline$");
-	private Pattern pPolylineEnd=Pattern.compile("^Polyline$");
+	private Pattern pPolylineEnd=Pattern.compile("^EndPolyline$");
 
-	private Pattern pColor = Pattern.compile("^color:(\\\\d+),(\\\\d+),(\\\\d+)$");
+	private Pattern pColor = Pattern.compile("^color:(\\d+),(\\d+),(\\d+)$");
 	private Pattern pfilled = Pattern.compile("^filled:(true|false)$");
 	private Pattern pCenter = Pattern.compile("^center:\\((-?\\d+),(-?\\d+)\\)$");
 	private Pattern pRadius = Pattern.compile("^radius:(\\d+)$");
@@ -53,38 +53,38 @@ public class PaintFileParser {
 	private Pattern pPointsEnd = Pattern.compile("^endpoints$");
 	private Pattern pPoint = Pattern.compile("^point:\\((-?\\d+),(-?\\d+)\\)$");
 	// ADD MORE!!
-	
+
 	/**
-	 * Store an appropriate error message in this, including 
+	 * Store an appropriate error message in this, including
 	 * lineNumber where the error occurred.
 	 * @param mesg
 	 */
 	private void error(String mesg){
 		this.errorMessage = "Error in line "+lineNumber+" "+mesg;
 	}
-	
+
 	/**
-	 * 
+	 *
 	 * @return the error message resulting from an unsuccessful parse
 	 */
 	public String getErrorMessage(){
 		return this.errorMessage;
 	}
 
-    /**
-     * @return the PaintModel associated with parsing the file
-     */
+	/**
+	 * @return the PaintModel associated with parsing the file
+	 */
 
-    public PaintModel getPaintModel() { return this.paintModel; }
+	public PaintModel getPaintModel() { return this.paintModel; }
 
-    /**
-     * @return whether the file parsed successfully
-     */
-    public boolean isParsed(){
-        return this.isParsed;
-    }
+	/**
+	 * @return whether the file parsed successfully
+	 */
+	public boolean isParsed(){
+		return this.isParsed;
+	}
 
-    /**
+	/**
 	 * Parse the specified file
 	 * @param fileName
 	 * @return
@@ -101,7 +101,7 @@ public class PaintFileParser {
 		} finally {
 			try { br.close(); } catch (Exception e){};
 		}
-        this.isParsed = retVal;
+		this.isParsed = retVal;
 		return retVal;
 	}
 
@@ -111,27 +111,27 @@ public class PaintFileParser {
 	 * The result of the parse is stored as an ArrayList of Paint command.
 	 * If the parse was not successful, this.errorMessage is appropriately
 	 * set, with a useful error message.
-	 * 
+	 *
 	 * @param inputStream the open file to parse
 	 * @param paintModel the paint model to add the commands to
 	 * @return whether the complete file was successfully parsed
 	 */
-    public boolean parse(BufferedReader inputStream, PaintModel paintModel) {
+	public boolean parse(BufferedReader inputStream, PaintModel paintModel) {
 		this.paintModel = paintModel;
 		this.errorMessage="";
-		
-		// During the parse, we will be building one of the 
-		// following commands. As we parse the file, we modify 
+
+		// During the parse, we will be building one of the
+		// following commands. As we parse the file, we modify
 		// the appropriate command.
-		
+
 		CircleCommand circleCommand = null;
 		RectangleCommand rectangleCommand = null;
 		SquiggleCommand squiggleCommand = null;
 		PolylineCommand polylineCommand = null;
-	
-		try {	
+
+		try {
 			int state=0; Matcher m; String l;
-			
+
 			this.lineNumber=0;
 			while ((l = inputStream.readLine()) != null) {
 				this.lineNumber++;
@@ -156,7 +156,7 @@ public class PaintFileParser {
 						m=pCircleStart.matcher(l);
 						if(m.matches()){
 							circleCommand = new CircleCommand();
-							state=2; 
+							state=2;
 							break;
 						}
 						m = pRectangleStart.matcher(l);
@@ -185,7 +185,6 @@ public class PaintFileParser {
 						error("Expected Start of Shape or End Paint Save File");
 						return false;
 
-					// ADD CODE
 					// Circle
 					case 2: // circle colour
 						m = pColor.matcher(l);
@@ -193,6 +192,10 @@ public class PaintFileParser {
 							int r = Integer.parseInt(m.group(1));
 							int g = Integer.parseInt(m.group(2));
 							int b = Integer.parseInt(m.group(3));
+							if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) {
+								error("Expected Circle color");
+								return false;
+							}
 							circleCommand.setColor(Color.rgb(r, g, b));
 							state=3;
 							break;
@@ -220,18 +223,22 @@ public class PaintFileParser {
 							state=5;
 							break;
 						}
-						error("Expected Circle centre");
+						error("Expected Circle center");
 						return false;
 
 					case 5: // circle radius
 						m = pRadius.matcher(l);
 						if(m.matches()){
 							int rad = Integer.parseInt(m.group(1));
+							if (rad < 0) {
+								error("Expected Circle Radius");
+								return false;
+							}
 							circleCommand.setRadius(rad);
 							state=6;
 							break;
 						}
-						error("Expected Circle radius");
+						error("Expected Circle Radius");
 						return false;
 
 					case 6: // end circle
@@ -242,11 +249,13 @@ public class PaintFileParser {
 							state=1;
 							break;
 						}
-						error("Expected Circle centre");
+						error("Expected End Circle");
 						return false;
 
 					case 7: // Rectangle
-					// ...
+						// …
+						break;
+
 					/**
 					 * I have around 20+/-5 cases in my FSM. If you have too many
 					 * more or less, you are doing something wrong. Too few, and I bet I can find
@@ -254,35 +263,35 @@ public class PaintFileParser {
 					 *
 					 * Here are the errors I catch. All of these should be in your code.
 					 *
-					 	error("Expected Start of Paint Save File");
-						error("Expected Start of Shape or End Paint Save File");
-						error("Expected Circle color");
-						error("Expected Circle filled");
-						error("Expected Circle center");
-						error("Expected Circle Radius");
-						error("Expected End Circle");
-						error("Expected Rectangle color");
-						error("Expected Rectangle filled");
-						error("Expected Rectangle p1");
-						error("Expected Rectangle p2");
-						error("Expected End Rectangle");
-						error("Expected Squiggle color");
-						error("Expected Squiggle filled");
-						error("Expected Squiggle points");
-						error("Expected Squiggle point or end points");
-						error("Expected End Squiggle");
-						error("Expected Polyline color");
-						error("Expected Polyline filled");
-						error("Expected Polyline points");
-						error("Expected Polyline point or end points");
-						error("Expected End Polyline");
-						error("Extra content after End of File");
-						error("Unexpected end of file");
+					 error("Expected Start of Paint Save File");
+					 error("Expected Start of Shape or End Paint Save File");
+					 error("Expected Circle color");
+					 error("Expected Circle filled");
+					 error("Expected Circle center");
+					 error("Expected Circle Radius");
+					 error("Expected End Circle");
+					 error("Expected Rectangle color");
+					 error("Expected Rectangle filled");
+					 error("Expected Rectangle p1");
+					 error("Expected Rectangle p2");
+					 error("Expected End Rectangle");
+					 error("Expected Squiggle color");
+					 error("Expected Squiggle filled");
+					 error("Expected Squiggle points");
+					 error("Expected Squiggle point or end points");
+					 error("Expected End Squiggle");
+					 error("Expected Polyline color");
+					 error("Expected Polyline filled");
+					 error("Expected Polyline points");
+					 error("Expected Polyline point or end points");
+					 error("Expected End Polyline");
+					 error("Extra content after End of File");
+					 error("Unexpected end of file");
 					 */
 				}
 			}
 		}  catch (Exception e){
-			
+
 		}
 		return true;
 	}
