@@ -39,12 +39,12 @@ Nov 23, 2024
 	Obstacles : Passing all testcases.
 
 Nov 24, 2024
-	Yesterday :
-	Today     :
-	Obstacles :
+	Yesterday : Finish US3.3.
+	Today     : Continue working on US3.3 as it is failing testcases.
+	Obstacles : Failing testcases.
 
 Nov 25, 2024
-	Yesterday :
+	Yesterday : Continue working on US3.3 as it is failing testcases.
 	Today     :
 	Obstacles :
 
