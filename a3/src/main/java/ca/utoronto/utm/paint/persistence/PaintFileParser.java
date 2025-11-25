@@ -252,9 +252,69 @@ public class PaintFileParser {
 						error("Expected End Circle");
 						return false;
 
-					case 7: // Rectangle
-						// …
-						break;
+					// Rectangle
+					case 7: // rectangle colour
+						m = pColor.matcher(l);
+						if(m.matches()){
+							int r = Integer.parseInt(m.group(1));
+							int g = Integer.parseInt(m.group(2));
+							int b = Integer.parseInt(m.group(3));
+							if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) {
+								error("Expected Rectangle color");
+								return false;
+							}
+							rectangleCommand.setColor(Color.rgb(r, g, b));
+							state=8;
+							break;
+						}
+						error("Expected Circle color");
+						return false;
+
+					case 8: // rectangle filled
+						m = pfilled.matcher(l);
+						if(m.matches()){
+							boolean filled = Boolean.parseBoolean(m.group(1));
+							rectangleCommand.setFill(filled);
+							state=9;
+							break;
+						}
+						error("Expected Rectangle filled");
+						return false;
+
+					case 9: // rectangle P1
+						m = pP1.matcher(l);
+						if(m.matches()){
+							int x = Integer.parseInt(m.group(1));
+							int y = Integer.parseInt(m.group(2));
+							rectangleCommand.setP1(new Point(x, y));
+							state = 10;
+							break;
+						}
+						error("Expected Rectangle P1");
+						return false;
+
+					case 10: // rectangle P2
+						m = pP2.matcher(l);
+						if (m.matches()) {
+							int x = Integer.parseInt(m.group(1));
+							int y = Integer.parseInt(m.group(2));
+							rectangleCommand.setP2(new Point(x, y));
+							state = 11;
+							break;
+						}
+						error("Expected Rectangle P2");
+						return false;
+
+					case 11: // end rectangle
+						m = pRectangleEnd.matcher(l);
+						if (m.matches()){
+							this.paintModel.addCommand(rectangleCommand);
+							rectangleCommand = null;
+							state = 1;
+							break;
+						}
+						error("Expected End Rectangle");
+						return false;
 
 					/**
 					 * I have around 20+/-5 cases in my FSM. If you have too many
