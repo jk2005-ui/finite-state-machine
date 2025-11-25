@@ -9,6 +9,10 @@ public class RectangleCommand extends PaintCommand {
 		this.notifyObservers();
 	}
 
+	public RectangleCommand() {
+		// extra constructor for file parser with no args
+	}
+
 	public Point getP1() {
 		return p1;
 	}

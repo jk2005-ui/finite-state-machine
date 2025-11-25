@@ -9,6 +9,11 @@ public class CircleCommand extends PaintCommand {
 		this.centre = centre;
 		this.radius = radius;
 	}
+
+	public CircleCommand() {
+		// extra constructor for file parser with no args
+	}
+
 	public Point getCentre() { return centre; }
 	public void setCentre(Point centre) { 
 		this.centre = centre; 

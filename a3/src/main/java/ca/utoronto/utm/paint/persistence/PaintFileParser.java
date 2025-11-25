@@ -1,9 +1,7 @@
 package ca.utoronto.utm.paint.persistence;
 
-import ca.utoronto.utm.paint.model.CircleCommand;
-import ca.utoronto.utm.paint.model.PaintModel;
-import ca.utoronto.utm.paint.model.RectangleCommand;
-import ca.utoronto.utm.paint.model.SquiggleCommand;
+import ca.utoronto.utm.paint.model.*;
+import javafx.scene.paint.Color;
 
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
@@ -35,6 +33,25 @@ public class PaintFileParser {
 
 	private Pattern pCircleStart=Pattern.compile("^Circle$");
 	private Pattern pCircleEnd=Pattern.compile("^EndCircle$");
+
+	private Pattern pRectangleStart=Pattern.compile("^Rectangle$");
+	private Pattern pRectangleEnd=Pattern.compile("^Rectangle$");
+
+	private Pattern pSquiggleStart=Pattern.compile("^Squiggle$");
+	private Pattern pSquiggleEnd=Pattern.compile("^Squiggle$");
+
+	private Pattern pPolylineStart=Pattern.compile("^Polyline$");
+	private Pattern pPolylineEnd=Pattern.compile("^Polyline$");
+
+	private Pattern pColor = Pattern.compile("^color:(\\\\d+),(\\\\d+),(\\\\d+)$");
+	private Pattern pfilled = Pattern.compile("^filled:(true|false)$");
+	private Pattern pCenter = Pattern.compile("^center:\\((-?\\d+),(-?\\d+)\\)$");
+	private Pattern pRadius = Pattern.compile("^radius:(\\d+)$");
+	private Pattern pP1 = Pattern.compile("^p1:\\((-?\\d+),(-?\\d+)\\)$");
+	private Pattern pP2 = Pattern.compile("^p2:\\((-?\\d+),(-?\\d+)\\)$");
+	private Pattern pPointsStart = Pattern.compile("^points$");
+	private Pattern pPointsEnd = Pattern.compile("^endpoints$");
+	private Pattern pPoint = Pattern.compile("^point:\\((-?\\d+),(-?\\d+)\\)$");
 	// ADD MORE!!
 	
 	/**
@@ -57,6 +74,7 @@ public class PaintFileParser {
     /**
      * @return the PaintModel associated with parsing the file
      */
+
     public PaintModel getPaintModel() { return this.paintModel; }
 
     /**
@@ -98,7 +116,7 @@ public class PaintFileParser {
 	 * @param paintModel the paint model to add the commands to
 	 * @return whether the complete file was successfully parsed
 	 */
-	private boolean parse(BufferedReader inputStream, PaintModel paintModel) {
+    public boolean parse(BufferedReader inputStream, PaintModel paintModel) {
 		this.paintModel = paintModel;
 		this.errorMessage="";
 		
@@ -109,6 +127,7 @@ public class PaintFileParser {
 		CircleCommand circleCommand = null;
 		RectangleCommand rectangleCommand = null;
 		SquiggleCommand squiggleCommand = null;
+		PolylineCommand polylineCommand = null;
 	
 		try {	
 			int state=0; Matcher m; String l;
@@ -116,9 +135,15 @@ public class PaintFileParser {
 			this.lineNumber=0;
 			while ((l = inputStream.readLine()) != null) {
 				this.lineNumber++;
+				l = l.replaceAll("\\s+",""); // normalising whitespace
+				if (l.equals("")){
+					continue;
+				}
 				System.out.println(lineNumber+" "+l+" "+state);
+
 				switch(state){
-					case 0:
+
+					case 0: // file start
 						m=pFileStart.matcher(l);
 						if(m.matches()){
 							state=1;
@@ -126,20 +151,101 @@ public class PaintFileParser {
 						}
 						error("Expected Start of Paint Save File");
 						return false;
+
 					case 1: // Looking for the start of a new object or end of the save file
 						m=pCircleStart.matcher(l);
 						if(m.matches()){
-							// ADD CODE!!!
+							circleCommand = new CircleCommand();
 							state=2; 
 							break;
 						}
-						// ADD CODE
-				
-					case 2:
-						// ADD CODE
-						break;
-					case 3:
-						break;
+						m = pRectangleStart.matcher(l);
+						if(m.matches()){
+							rectangleCommand = new RectangleCommand();
+							state = 7;
+							break;
+						}
+						m = pSquiggleStart.matcher(l);
+						if(m.matches()){
+							squiggleCommand = new SquiggleCommand();
+							state=12;
+							break;
+						}
+						m = pPolylineStart.matcher(l);
+						if(m.matches()){
+							polylineCommand = new PolylineCommand();
+							state=17;
+							break;
+						}
+						m = pFileEnd.matcher(l);
+						if(m.matches()){
+							state = 22;
+							break;
+						}
+						error("Expected Start of Shape or End Paint Save File");
+						return false;
+
+					// ADD CODE
+					// Circle
+					case 2: // circle colour
+						m = pColor.matcher(l);
+						if(m.matches()){
+							int r = Integer.parseInt(m.group(1));
+							int g = Integer.parseInt(m.group(2));
+							int b = Integer.parseInt(m.group(3));
+							circleCommand.setColor(Color.rgb(r, g, b));
+							state=3;
+							break;
+						}
+						error("Expected Circle color");
+						return false;
+
+					case 3: // circle filled
+						m = pfilled.matcher(l);
+						if(m.matches()){
+							boolean filled = Boolean.parseBoolean(m.group(1));
+							circleCommand.setFill(filled);
+							state=4;
+							break;
+						}
+						error("Expected Circle filled");
+						return false;
+
+					case 4: // circle centre
+						m = pCenter.matcher(l);
+						if(m.matches()){
+							int x = Integer.parseInt(m.group(1));
+							int y = Integer.parseInt(m.group(2));
+							circleCommand.setCentre(new Point(x, y));
+							state=5;
+							break;
+						}
+						error("Expected Circle centre");
+						return false;
+
+					case 5: // circle radius
+						m = pRadius.matcher(l);
+						if(m.matches()){
+							int rad = Integer.parseInt(m.group(1));
+							circleCommand.setRadius(rad);
+							state=6;
+							break;
+						}
+						error("Expected Circle radius");
+						return false;
+
+					case 6: // end circle
+						m = pCircleEnd.matcher(l);
+						if(m.matches()){
+							this.paintModel.addCommand(circleCommand);
+							circleCommand = null;
+							state=1;
+							break;
+						}
+						error("Expected Circle centre");
+						return false;
+
+					case 7: // Rectangle
 					// ...
 					/**
 					 * I have around 20+/-5 cases in my FSM. If you have too many
