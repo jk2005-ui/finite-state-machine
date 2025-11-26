@@ -267,7 +267,7 @@ public class PaintFileParser {
 							state=8;
 							break;
 						}
-						error("Expected Circle color");
+						error("Expected Rectangle color");
 						return false;
 
 					case 8: // rectangle filled
@@ -290,7 +290,7 @@ public class PaintFileParser {
 							state = 10;
 							break;
 						}
-						error("Expected Rectangle P1");
+						error("Expected Rectangle p1");
 						return false;
 
 					case 10: // rectangle P2
@@ -302,7 +302,7 @@ public class PaintFileParser {
 							state = 11;
 							break;
 						}
-						error("Expected Rectangle P2");
+						error("Expected Rectangle p2");
 						return false;
 
 					case 11: // end rectangle
@@ -316,6 +316,158 @@ public class PaintFileParser {
 						error("Expected End Rectangle");
 						return false;
 
+					// Squiggle
+					case 12: // squiggle color
+						m = pColor.matcher(l);
+						if(m.matches()){
+							int r = Integer.parseInt(m.group(1));
+							int g = Integer.parseInt(m.group(2));
+							int b = Integer.parseInt(m.group(3));
+							if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) {
+								error("Expected Squiggle color");
+								return false;
+							}
+							squiggleCommand.setColor(Color.rgb(r, g, b));
+							state=13;
+							break;
+						}
+						error("Expected Squiggle color");
+						return false;
+
+					case 13: // squiggle filled
+						m = pfilled.matcher(l);
+						if(m.matches()){
+							boolean filled = Boolean.parseBoolean(m.group(1));
+							squiggleCommand.setFill(filled);
+							state=14;
+							break;
+						}
+						error("Expected Squiggle filled");
+						return false;
+
+					case 14: // squiggle points
+						m = pPointsStart.matcher(l);
+						if(m.matches()){
+							state=15;
+							break;
+						}
+						error("Expected Squiggle points");
+						return false;
+
+					case 15: // squiggle point or end points
+						m = pPointsEnd.matcher(l);
+						if(m.matches()){
+							state=16;
+							break;
+						}
+						m = pPoint.matcher(l);
+						if (m.matches()) {
+							int x = Integer.parseInt(m.group(1));
+							int y = Integer.parseInt(m.group(2));
+							squiggleCommand.add(new Point(x, y));
+							break;
+						}
+						error("Expected Squiggle point or end points");
+						return false;
+
+					case 16: // end squiggle
+						m = pSquiggleEnd.matcher(l);
+						if(m.matches()){
+							this.paintModel.addCommand(squiggleCommand);
+							squiggleCommand = null;
+							state = 1;
+							break;
+						}
+						error("Expected End Squiggle");
+						return false;
+
+					// Polyline
+					case 17: // polyline color
+						m = pColor.matcher(l);
+						if(m.matches()){
+							int r = Integer.parseInt(m.group(1));
+							int g = Integer.parseInt(m.group(2));
+							int b = Integer.parseInt(m.group(3));
+							if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) {
+								error("Expected Polyline color");
+								return false;
+							}
+							polylineCommand.setColor(Color.rgb(r, g, b));
+							state=18;
+							break;
+						}
+						error("Expected Polyline color");
+						return false;
+
+					case 18: // polyline filled
+						m = pfilled.matcher(l);
+						if(m.matches()){
+							boolean filled = Boolean.parseBoolean(m.group(1));
+							polylineCommand.setFill(filled);
+							state=19;
+							break;
+						}
+						error("Expected Polyline filled");
+						return false;
+
+					case 19: // polyline points
+						m = pPointsStart.matcher(l);
+						if(m.matches()){
+							state=20;
+							break;
+						}
+						error("Expected Polyline points");
+						return false;
+
+					case 20: // polyline point or end points
+						m = pPointsEnd.matcher(l);
+						if(m.matches()){
+							state=21;
+							break;
+						}
+						m = pPoint.matcher(l);
+						if (m.matches()) {
+							int x = Integer.parseInt(m.group(1));
+							int y = Integer.parseInt(m.group(2));
+							polylineCommand.addPoint(new Point(x, y));
+							break;
+						}
+						error("Expected Polyline point or end points");
+						return false;
+
+					case 21: // end polyline
+						m = pPolylineEnd.matcher(l);
+						if(m.matches()){
+							this.paintModel.addCommand(polylineCommand);
+							polylineCommand = null;
+							state = 1;
+							break;
+						}
+						error("Expected End Polyline");
+						return false;
+
+					case 22: // already saw EndPaintFileSaver
+						if(!l.equals("")){
+							error("Extra content after End of File");
+							return false;
+						}
+						break;
+
+					default:
+						error("Unexpected end of file");
+						return false;
+				}
+			}
+			if (state != 22){
+				error("Unexpected end of file");
+				return false;
+			}
+		}
+		catch (Exception e){
+			error("Unexpected end of file");
+			return false;
+		}
+		return true;
 					/**
 					 * I have around 20+/-5 cases in my FSM. If you have too many
 					 * more or less, you are doing something wrong. Too few, and I bet I can find
@@ -348,11 +500,5 @@ public class PaintFileParser {
 					 error("Extra content after End of File");
 					 error("Unexpected end of file");
 					 */
-				}
-			}
-		}  catch (Exception e){
-
-		}
-		return true;
 	}
 }
