@@ -45,11 +45,11 @@ You can find the format of the save file in the
 project under paintSaveFileFormat.txt.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY 3.3 : kaurjap9 : STATUS : InProgress
+TYPE     : USER STORY 3.3 : kaurjap9 : STATUS : Complete
 NAME     : Load
 OWNER    : kaurjap9
 PRIORITY : 2
-ESTIMATE : 3 hours    ACTUAL : 3 hours
+ESTIMATE : 3 hours    ACTUAL : 3 days
 AS A     : user
 ISSUE    : the ability to open previously saved Paint programs. A file dialog
 should appear, allowing me to choose the file to load. If the file is not in
@@ -67,11 +67,11 @@ For example, you will have to walk
 through a squiggle to properly parse it using Patterns and groups.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG 3.4: UTORID : STATUS : NotStarted (NotStarted,InProgress, Incomplete,Complete)
+TYPE     : BUG 3.4: kaurjap9 : STATUS : InProgress
 NAME     : Visitor1: Improve architecture for drawing
-OWNER    :
+OWNER    : kaurjap9
 PRIORITY : 3
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :  
+ESTIMATE : 1 day    ACTUAL :
 AS A     : 
 ISSUE    :
 DEPENDSON: 

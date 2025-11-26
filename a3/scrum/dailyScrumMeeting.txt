@@ -45,8 +45,8 @@ Nov 24, 2024
 
 Nov 25, 2024
 	Yesterday : Continue working on US3.3 as it is failing testcases.
-	Today     :
-	Obstacles :
+	Today     : Finished US3.3 and start US3.4.
+	Obstacles : Understanding the visitor pattern and implementation.
 
 Nov 26, 2024
 	Yesterday :
