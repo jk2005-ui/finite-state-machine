@@ -5,12 +5,15 @@
 # Sprint 1 November 19, 2025
 # Sprint 1 Backlog UserStories go below
 
+# User Stories/Bugs (add as appropriate), modify at each Sprint Planning Meeting
+# If a USER STORY is large, break it into smaller user stories.
+
 --------------------------------------------------------------------------
 TYPE     : BUG 3.0 : kaurjap9 : STATUS : Complete
 NAME     : Configure and use system
 OWNER    : kaurjap9
 PRIORITY : 1
-ESTIMATE : 1 hour    ACTUAL :  1 hour
+ESTIMATE : 1 hour    ACTUAL : 1 hour
 ISSUE    :
 - demonstrates that they can run Paint on their dev platform
 --------------------------------------------------------------------------
@@ -49,11 +52,11 @@ You can find the format of the save file in the
 project under paintSaveFileFormat.txt.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : USER STORY 3.3 : kaurjap9 : STATUS : InProgress
+TYPE     : USER STORY 3.3 : kaurjap9 : STATUS : Complete
 NAME     : Load
 OWNER    : kaurjap9
 PRIORITY : 2
-ESTIMATE : 3 hours    ACTUAL : 3 hours
+ESTIMATE : 3 hours    ACTUAL : 3 days
 AS A     : user
 ISSUE    : the ability to open previously saved Paint programs. A file dialog
 should appear, allowing me to choose the file to load. If the file is not in
@@ -71,21 +74,35 @@ For example, you will have to walk
 through a squiggle to properly parse it using Patterns and groups.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
-TYPE     : BUG 3.4: UTORID : STATUS : NotStarted (NotStarted,InProgress, Incomplete,Complete)
+TYPE     : BUG 3.4: kaurjap9 : STATUS : Complete
 NAME     : Visitor1: Improve architecture for drawing
-OWNER    :
+OWNER    : kaurjap9
 PRIORITY : 3
-ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
-AS A     :
-ISSUE    :
-DEPENDSON:
+ESTIMATE : 1 day    ACTUAL : 2 hours
+AS A     : Developer maintaining the architecture
+ISSUE    : Currently, PaintModel and PaintCommand subclasses know how to draw
+           themselves using a GraphicsContext. This mixes model and view concerns,
+           violates MVC, and makes it harder to add new rendering behaviours.
+DEPENDENCE: Assumes the existing PaintCommand and PaintModel logic is already
+            working.
 IMPL DTL :
-
-Impose the Visitor Design Pattern on the Model (PaintModel and PaintCommands).
-This results in all drawing functionality being moved out of the Model.
-That is, after this BUG is complete, an appropriate DrawVisitor will
-visit the PaintModel and render the screen using
-a graphics context. Some Model methods may be removed after this.
+    - Introduce a PaintVisitor interface in the model package with visit
+      methods for PaintModel and each concrete PaintCommand
+      (CircleCommand, RectangleCommand, SquiggleCommand, PolylineCommand).
+    - Refactor PaintCommand to replace execute(GraphicsContext) with
+      accept(PaintVisitor), and update each concrete command so that
+      accept() simply calls visitor.visit(this).
+    - Refactor PaintModel to provide accept(PaintVisitor) instead of any
+      drawing method. In accept, call visitor.visit(this) and then iterate
+      through all stored PaintCommands, calling c.accept(visitor).
+    - Implement a DrawVisitor class in the view layer that implements
+      PaintVisitor and contains all drawing logic using a GraphicsContext
+    - Update PaintPanel.repaint() to create a DrawVisitor with the canvas's
+      GraphicsContext and dimensions, and call model.accept(drawVisitor)
+      instead of model.executeAll().
+    - Remove any remaining imports or methods in the model layer that
+      reference GraphicsContext so that all rendering is owned by the view
+      via the Visitor pattern.
 --------------------------------------------------------------------------
 --------------------------------------------------------------------------
 TYPE     : BUG 3.5: UTORID : STATUS : NotStarted (NotStarted,InProgress, Incomplete,Complete)
@@ -101,6 +118,5 @@ IMPL DTL :
 Now that USER STORY 3.2 and 3.4 are in place...
 
 Apply the Visitor Design Pattern to the save function. After this, the model
-will not implement the save function, so you should remove PaintModel.getPaintFileString()
-.
+will not implement the save function, so you should remove PaintModel.getPaintFileString().
 --------------------------------------------------------------------------
