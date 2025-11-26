@@ -1,6 +1,5 @@
 package ca.utoronto.utm.paint.model;
 
-import javafx.scene.canvas.GraphicsContext;
 import java.util.ArrayList;
 
 public class PolylineCommand extends PaintCommand {
@@ -26,16 +25,8 @@ public class PolylineCommand extends PaintCommand {
     }
 
     @Override
-    public void execute(GraphicsContext g) {
-        ArrayList<Point> points = this.getPoints();
-        if (points.size() < 2) return;
-
-        g.setStroke(this.getColor());
-        for (int i = 0; i < points.size() - 1; i++){
-            Point p1 = points.get(i);
-            Point p2 = points.get(i+1);
-            g.strokeLine(p1.x, p1.y, p2.x, p2.y);
-        }
+    public void accept(PaintVisitor visitor) {
+        visitor.visit(this);
     }
 
     @Override

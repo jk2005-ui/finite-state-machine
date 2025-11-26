@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
-import javafx.scene.canvas.GraphicsContext;
-
 public class PaintModel extends Observable implements Observer {
 
 	public void addCommand(PaintCommand command){
@@ -17,12 +15,13 @@ public class PaintModel extends Observable implements Observer {
 	
 	private final ArrayList<PaintCommand> commands = new ArrayList<PaintCommand>();
 
-	public void executeAll(GraphicsContext g) {
-		for(PaintCommand c: this.commands){
-			c.execute(g);
+	public void accept(PaintVisitor visitor) {
+		visitor.visit(this); // let visitor see model
+		for (PaintCommand c : this.commands) { // visit each command
+			c.accept(visitor);
 		}
 	}
-	
+
 	/**
 	 * We Observe our model components, the PaintCommands
 	 */

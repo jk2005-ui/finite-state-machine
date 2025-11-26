@@ -28,10 +28,11 @@ public class PaintPanel extends StackPane implements Observer {
         this.repaint();
 	}
     public PaintPanelController getController(){ return this.controller; }
+
 	public void repaint() {
 		GraphicsContext g = this.canvas.getGraphicsContext2D();
-		g.clearRect(0, 0, this.getWidth(), this.getHeight());
-		this.model.executeAll(g);
+		DrawVisitor visitor = new DrawVisitor(g, this.getWidth(), this.getHeight());
+		this.model.accept(visitor);
 	}
 
 	@Override

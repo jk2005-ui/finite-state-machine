@@ -1,6 +1,5 @@
 package ca.utoronto.utm.paint.model;
 import java.util.Observable;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public abstract class PaintCommand extends Observable {
@@ -38,6 +37,7 @@ public abstract class PaintCommand extends Observable {
 		s+="\tfilled:"+this.fill+"\n";
 		return s;
 	}
-	
-	public abstract void execute(GraphicsContext g);
+
+    public void accept(PaintVisitor visitor) {
+    }
 }
