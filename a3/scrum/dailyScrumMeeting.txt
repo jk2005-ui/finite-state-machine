@@ -55,9 +55,10 @@ Nov 26, 2024
 	Obstacles : Understanding the current architecture.
 	
 Nov 27, 2024
-	Yesterday :
-	Today     :
-	Obstacles :
+	Yesterday : Looking over the save implementation and how to
+                refactor it.
+	Today     : n/a.
+	Obstacles : n/a.
 	
 Nov 28, 2024
 	Yesterday :
