@@ -39,16 +39,6 @@ The application separates responsibilities across several components:
 
 The project incorporates the Visitor and Strategy design patterns to support separation of concerns and modular drawing functionality.
 
-## My Contributions
-
-My documented contributions include:
-
-- Implementing interactive polyline drawing with live previews.
-- Developing functionality for saving drawings to structured files.
-- Implementing file loading and parsing using regular expressions and finite-state logic.
-- Refactoring drawing architecture using the Visitor design pattern to separate rendering from model logic.
-- Participating in sprint-based development and debugging.
-
 ## Testing
 
 The repository contains JUnit tests for file parsing, along with sample valid and invalid drawing files for evaluating parser behaviour.
