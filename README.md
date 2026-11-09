@@ -1,7 +1,5 @@
 # Finite State Machine — Paint File Parser
 
-**Course:** CSC207 – Software Design  
-**Institution:** University of Toronto  
 **Project Type:** Java Software Engineering Assignment  
 **Technologies:** Java, JavaFX, Maven, JUnit, Regular Expressions
 
